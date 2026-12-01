@@ -1,0 +1,17 @@
+@use "sass:map";
+
+$mis_colores: (
+    "rojo": red,
+    "azul": blue,
+    "verde": green
+
+);
+
+h1{
+    color: map.get($mis_colores, "azul");
+}
+
+
+.bloque h2{
+    color: map.get($mis_colores, "verde");
+};

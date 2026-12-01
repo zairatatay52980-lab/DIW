@@ -1,0 +1,25 @@
+@use "sass:map";
+
+$color: (
+
+   "morado": purple,
+   "blanco": white,
+
+
+); 
+
+.container {
+    
+    nav{
+        color: map.get($color, morado);
+    }
+
+    .active{
+        color:map.get($color, blanco);
+    }
+
+    
+
+
+}
+
