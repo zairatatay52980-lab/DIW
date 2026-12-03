@@ -1,0 +1,12 @@
+$color-manzana: red;
+
+$frutas: (
+  "manzana": $color-manzana,
+  "platano": yellow
+);
+
+@each $nombre, $color in $frutas {
+  .fruta-#{$nombre} {
+    color: $color;
+  }
+}
