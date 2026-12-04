@@ -1,12 +1,97 @@
-$color-manzana: red;
+@use "sass:map";
+@use "sass:math";
 
-$frutas: (
-  "manzana": $color-manzana,
-  "platano": yellow
+// --- VARIABLES DE BOTONES ---
+$color-error: #ff0000;
+$color-warning: rgb(239, 241, 120);
+$color-accepted: rgb(55, 138, 0);
+$color-normal: rgb(0, 110, 255);
+
+$radio-borde: 0.4rem;
+$color-sombra: #888;
+$color-activo-fondo: orange;
+$color-activo-texto: #ffffff;
+
+$botones: (
+  "error": $color-error,
+  "warning": $color-warning,
+  "accepted": $color-accepted,
+  "normal": $color-normal
 );
 
-@each $nombre, $color in $frutas {
-  .fruta-#{$nombre} {
-    color: $color;
+// --- VARIABLES DE TABLA ---
+$gris-claro: #cccccc;
+$gris-oscuro: #888888;
+
+// --- FUNCIONES ---
+
+// Devuelve gris oscuro si la columna es par y gris claro si es impar
+@function color-columna($num-col) {
+  @if ($num-col % 2 == 0) {
+    @return $gris-oscuro;
+  } @else {
+    @return $gris-claro;
+  }
+}
+
+// Calcula el porcentaje de anchura para un número de columnas sobre un total (ej. 8)
+@function anchura-columna($col, $total: 8) {
+  $porcentaje: math.div($col * 100, $total);
+  @return $porcentaje + "%";
+}
+
+// --- 1. SISTEMA DE BOTONES ---
+@each $nombre, $color in $botones {
+  .btn-#{$nombre} {
+    background-color: $color;
+    border-radius: $radio-borde;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    padding: 0.5rem 0.9rem;
+    cursor: pointer;
+
+    &:hover {
+      $desplazamiento: math.div($radio-borde, 2);
+      box-shadow: $desplazamiento $desplazamiento 0 $color-sombra;
+    }
+
+    &:active {
+      background-color: $color-activo-fondo;
+      color: $color-activo-texto;
+    }
+  }
+}
+
+// --- 2. DECORACIÓN DE TABLA (HASTA 10 COLUMNAS EN TBODY) ---
+table {
+  border-collapse: collapse;
+
+  th,
+  td {
+    border: 1px solid #000;
+    padding: 0.6rem 1rem;
+  }
+
+  tbody {
+    @for $i from 1 through 10 {
+      td:nth-child(#{$i}) {
+        background-color: color-columna($i);
+      }
+    }
+  }
+}
+
+// --- 3. SISTEMA DE COLUMNAS (HASTA 8 COLUMNAS) ---
+.row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+@for $i from 1 through 8 {
+  .col-#{$i} {
+    width: anchura-columna($i, 8);
+    box-sizing: border-box;
+    border: 1px solid #000;
+    min-height: 120px;
   }
 }
